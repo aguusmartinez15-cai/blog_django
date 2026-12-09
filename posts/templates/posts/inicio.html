@@ -8,4 +8,16 @@
         <p>Hola, este es mi blog personal hecho con Django.</p>
         <p>Acá voy a compartir lo que aprendo en programación, diseño y marketing digital.</p>
     </section>
+
+    <section>
+        <h2>Últimos posts</h2>
+        {% for post in posts %}
+            <article>
+                <h3>{{ post.titulo }}</h3>
+                <p>{{ post.contenido|truncatewords:20 }}</p>
+            </article>
+        {% empty %}
+            <p>Todavía no hay posts publicados.</p>
+        {% endfor %}
+    </section>
 {% endblock %}

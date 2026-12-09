@@ -57,3 +57,22 @@ Abrir en el navegador: http://127.0.0.1:8000/
 ## Aplicaciones
 
 - **posts**: aplicación inicial para manejar las publicaciones del blog.
+## Base de datos y panel admin
+
+El blog usa un modelo `Post` guardado en SQLite. Cada post tiene título, contenido, autor, fecha de creación y estado (borrador, publicado o archivado).
+
+### Cómo preparar la base de datos
+
+```
+python manage.py makemigrations
+python manage.py migrate
+```
+
+### Cómo entrar al panel admin
+
+1. Crear un superusuario:
+2. Prender el servidor:
+3. Entrar a `http://127.0.0.1:8000/admin/` con el usuario y la contraseña creados.
+4. Desde **Posts** se pueden crear, editar y borrar publicaciones.
+
+En la página de inicio y en `/posts/` solo se muestran los posts con estado **Publicado**.
