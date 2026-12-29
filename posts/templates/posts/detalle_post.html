@@ -1,0 +1,26 @@
+{% extends 'posts/base.html' %}
+
+{% block title %}{{ post.titulo }} | Mi Blog{% endblock %}
+
+{% block content %}
+    <article class="post">
+        <h2>{{ post.titulo }}</h2>
+        <p class="post-info">
+            Por {{ post.autor }} - {{ post.fecha_creacion|date:"d/m/Y" }} - Estado: {{ post.get_estado_display }}
+        </p>
+
+        {% if post.imagen %}
+            <img src="{{ post.imagen.url }}" alt="{{ post.titulo }}" class="post-imagen">
+        {% else %}
+            <p><em>Este post no tiene imagen.</em></p>
+        {% endif %}
+
+        <p>{{ post.contenido|linebreaks }}</p>
+    </article>
+
+    <p>
+        <a href="{% url 'editar_post' post.pk %}" class="boton">Editar</a>
+        <a href="{% url 'eliminar_post' post.pk %}" class="boton boton-peligro">Eliminar</a>
+        <a href="{% url 'lista_posts' %}">Volver al listado</a>
+    </p>
+{% endblock %}

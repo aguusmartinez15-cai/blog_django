@@ -3,15 +3,21 @@
 {% block title %}Posts | Mi Blog{% endblock %}
 
 {% block content %}
-    <h2>Últimos posts</h2>
+    <h2>Todos los posts</h2>
+
+    <p><a href="{% url 'crear_post' %}" class="boton">+ Crear nuevo post</a></p>
 
     {% for post in posts %}
-        <article>
-            <h3>{{ post.titulo }}</h3>
-            <p><small>Por {{ post.autor }} - {{ post.fecha_creacion|date:"d/m/Y" }}</small></p>
-            <p>{{ post.contenido }}</p>
+        <article class="post">
+            {% if post.imagen %}
+                <img src="{{ post.imagen.url }}" alt="{{ post.titulo }}" class="post-imagen">
+            {% endif %}
+
+            <h3><a href="{% url 'detalle_post' post.pk %}">{{ post.titulo }}</a></h3>
+            <p class="post-info">Por {{ post.autor }} - {{ post.fecha_creacion|date:"d/m/Y" }} - {{ post.get_estado_display }}</p>
+            <p>{{ post.contenido|truncatewords:30 }}</p>
         </article>
     {% empty %}
-        <p>Todavía no hay posts publicados.</p>
+        <p>Todavía no hay posts.</p>
     {% endfor %}
 {% endblock %}

@@ -55,3 +55,53 @@ footer {
     text-align: center;
     padding: 15px;
 }
+/* Posts */
+.post {
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.post-info {
+    color: #666;
+    font-size: 14px;
+}
+
+/* Imagen del post: nunca más ancha que la caja */
+.post-imagen {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 10px 0;
+}
+
+/* Botones */
+.boton {
+    display: inline-block;
+    background-color: #1e3a5f;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    cursor: pointer;
+    margin-right: 10px;
+}
+
+.boton:hover {
+    opacity: 0.85;
+}
+
+.boton-peligro {
+    background-color: #c0392b;
+}
+
+/* Formulario */
+.formulario input,
+.formulario textarea,
+.formulario select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    box-sizing: border-box;
+}

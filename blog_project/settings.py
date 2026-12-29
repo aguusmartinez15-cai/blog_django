@@ -127,3 +127,7 @@ MAILERS = {
     },
 }
 
+DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+# Archivos subidos por los usuarios (imágenes de los posts)
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "media"
